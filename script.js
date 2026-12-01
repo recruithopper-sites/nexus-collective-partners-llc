@@ -1,11 +1,11 @@
 // ===== Site settings: edit these to update business info across ALL pages =====
-// For 10DLC approval, legalName must match the legal business name registered
-// with The Campaign Registry (exactly as on your EIN / IRS paperwork).
+// For texting approval, legalName must match the legal business name on your
+// toll-free verification (exactly as on your EIN / IRS paperwork).
 const SITE = {
-  legalName: {{LEGAL_NAME_JS}},
-  email: {{EMAIL_JS}},
-  phone: {{PHONE_JS}},
-  address: {{ADDRESS_JS}}
+  legalName: "Nexus Collective Partners LLC",
+  email: "jason@thecontinuumgrp.com",
+  phone: "(707) 771-9696",
+  address: "98 ashton ct vallejo ca"
 };
 // ==============================================================================
 
@@ -18,7 +18,10 @@ if (SITE.email) $$(".js-email").forEach(el => {
   el.href = "mailto:" + SITE.email;
 });
 if (SITE.phone) $$(".js-phone").forEach(el => {
-  el.innerHTML = `<a href="tel:${SITE.phone.replace(/[^\d+]/g, "")}">${SITE.phone}</a>`;
+  const a = document.createElement("a");
+  a.href = "tel:" + SITE.phone.replace(/[^\d+]/g, "");
+  a.textContent = SITE.phone;
+  el.replaceChildren(a);
 });
 if (SITE.address) $$(".js-address").forEach(el => (el.textContent = SITE.address));
 
